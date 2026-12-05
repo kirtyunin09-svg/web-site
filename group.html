@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Группа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="images/logo.jpg" alt="Group photo" width="64" height="64">
+      <div>
+        <h1><em>Моя группа</em></h1>
+        <h2>Список студентов</h2>
+      </div>
+    </div>
+    <div class="header-nav">
+      <input type="checkbox" id="theme-toggle" class="theme-toggle">
+      <label for="theme-toggle" class="theme-switch" aria-label="Переключить тему">🌓</label>
+
+      <input type="checkbox" id="burger-toggle" class="burger-toggle">
+      <label for="burger-toggle" class="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">Обо мне</a></li>
+        <li><a href="friends.html">Друзья</a></li>
+        <li><a href="hobbies.html">Увлечения</a></li>
+        <li><a href="group.html">Группа</a></li>
+        <li><a href="sps.html">СПС</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="nav-left">
+    <ul class="nav-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <p><strong>Моя группа довольно большая, и вот кто в ней состоит:</strong></p>
+      <h2 id="list">Список группы</h2>
+      <p><a href="#list">Перейти к списку группы</a></p>
+
+      <div class="table-wrap">
+        <table class="group-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>ФИО</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="№">1</td><td data-label="ФИО">Тюнин Кирилл</td><td data-label="Роль">Староста</td></tr>
+            <tr><td data-label="№">2</td><td data-label="ФИО">Фальчиков Максим</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">3</td><td data-label="ФИО">Шальнев Георгий</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">4</td><td data-label="ФИО">Магомадов Юсуп</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">5</td><td data-label="ФИО">Тагиров Эдгар</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">6</td><td data-label="ФИО">Трушинский Степан</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">7</td><td data-label="ФИО">Тукаева Анастасия</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">8</td><td data-label="ФИО">Тоторкулова Айхан</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">9</td><td data-label="ФИО">Захаров Павел</td><td data-label="Роль">Студент</td></tr>
+            <tr><td data-label="№">10</td><td data-label="ФИО">Спирянов Илья</td><td data-label="Роль">Студент</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><em>Расписание занятий</em></h2>
+
+      <button type="button" id="schedule-toggle" class="btn">Скрыть расписание</button>
+
+      <div id="schedule-body">
+        <div class="table-filters" role="group" aria-label="Фильтр по дню">
+          <span class="filter-label">Фильтр:</span>
+          <a href="#" class="filter-btn active" data-filter="all">Все</a>
+          <a href="#" class="filter-btn" data-filter="mon">Пн</a>
+          <a href="#" class="filter-btn" data-filter="tue">Вт</a>
+          <a href="#" class="filter-btn" data-filter="wed">Ср</a>
+          <a href="#" class="filter-btn" data-filter="thu">Чт</a>
+          <a href="#" class="filter-btn" data-filter="fri">Пт</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="group-table sps-table schedule-table sortable" id="schedule-table">
+            <caption>Расписание на неделю</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-sort="day">День <span class="sort-ind">↕</span></th>
+                <th scope="col" data-sort="time">Время <span class="sort-ind">↕</span></th>
+                <th scope="col" data-sort="subject">Предмет <span class="sort-ind">↕</span></th>
+                <th scope="col">Аудитория</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-day="mon">
+                <td rowspan="2" data-label="День" data-day="mon">
+                  Понедельник
+                  <details class="row-details">
+                    <summary>подробнее</summary>
+                    <p>Староста: Тюнин Кирилл</p>
+                  </details>
+                </td>
+                <td data-label="Время" data-time="09:00">09:00–10:30</td>
+                <td data-label="Предмет" data-subject="Введение во frontend-разработку">Введение во frontend-разработку</td>
+                <td data-label="Аудитория">А-101</td>
+              </tr>
+              <tr data-day="mon">
+                <td data-label="Время" data-time="10:40">10:40–12:10</td>
+                <td data-label="Предмет" data-subject="Математический анализ">Математический анализ</td>
+                <td data-label="Аудитория">Б-204</td>
+              </tr>
+              <tr data-day="tue">
+                <td rowspan="2" data-label="День" data-day="tue">Вторник</td>
+                <td data-label="Время" data-time="09:00">09:00–10:30</td>
+                <td data-label="Предмет" data-subject="Программирование на Python">Программирование на Python</td>
+                <td data-label="Аудитория">В-305</td>
+              </tr>
+              <tr data-day="tue">
+                <td data-label="Время" data-time="12:20">12:20–13:50</td>
+                <td data-label="Предмет" data-subject="Дискретная математика">Дискретная математика</td>
+                <td data-label="Аудитория">Б-204</td>
+              </tr>
+              <tr data-day="wed">
+                <td data-label="День" data-day="wed">Среда</td>
+                <td data-label="Время" data-time="10:40">10:40–12:10</td>
+                <td data-label="Предмет" data-subject="Архитектура ЭВМ">Архитектура ЭВМ</td>
+                <td data-label="Аудитория">А-101</td>
+              </tr>
+              <tr data-day="thu">
+                <td data-label="День" data-day="thu">Четверг</td>
+                <td data-label="Время" data-time="09:00">09:00–10:30</td>
+                <td data-label="Предмет" data-subject="Английский язык">Английский язык</td>
+                <td data-label="Аудитория">Г-12</td>
+              </tr>
+              <tr data-day="fri">
+                <td data-label="День" data-day="fri">Пятница</td>
+                <td data-label="Время" data-time="12:20">12:20–13:50</td>
+                <td data-label="Предмет" data-subject="Физическая культура">Физическая культура</td>
+                <td data-label="Аудитория">Спортзал</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Всего занятий за неделю:</td>
+                <td colspan="2">7</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><em>Регистрация в группе</em></h2>
+      <p>Заполните форму, чтобы присоединиться к списку группы.</p>
+
+      <form action="#" method="post" enctype="multipart/form-data"
+            class="registration-form" novalidate>
+
+        <fieldset>
+          <legend>Личные данные</legend>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="reg-lastname">Фамилия:</label>
+              <input type="text" id="reg-lastname" name="lastname"
+                     placeholder="Иванов"
+                     required minlength="2" maxlength="50"
+                     pattern="[А-Яа-яЁё\-]+"
+                     autocomplete="family-name">
+            </div>
+            <div class="form-field">
+              <label for="reg-firstname">Имя:</label>
+              <input type="text" id="reg-firstname" name="firstname"
+                     placeholder="Иван"
+                     required minlength="2" maxlength="50"
+                     pattern="[А-Яа-яЁё\-]+"
+                     autocomplete="given-name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="reg-birthdate">Дата рождения:</label>
+              <input type="date" id="reg-birthdate" name="birthdate"
+                     required min="1950-01-01" max="2010-12-31">
+            </div>
+            <div class="form-field">
+              <label for="reg-country">Страна:</label>
+              <select id="reg-country" name="country" required>
+                <option value="" disabled selected>— Выберите страну —</option>
+                <optgroup label="Россия и СНГ">
+                  <option value="ru">Россия</option>
+                  <option value="by">Беларусь</option>
+                  <option value="kz">Казахстан</option>
+                  <option value="am">Армения</option>
+                </optgroup>
+                <optgroup label="Европа">
+                  <option value="de">Германия</option>
+                  <option value="fr">Франция</option>
+                  <option value="it">Италия</option>
+                </optgroup>
+                <optgroup label="Азия">
+                  <option value="cn">Китай</option>
+                  <option value="tr">Турция</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="radio-group">
+            <legend>Пол</legend>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="male" required>
+              <span>Мужской</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="female">
+              <span>Женский</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="other">
+              <span>Другой</span>
+            </label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Безопасность</legend>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="reg-password">Пароль:</label>
+              <input type="password" id="reg-password" name="password"
+                     placeholder="Минимум 8 символов"
+                     required minlength="8" maxlength="64"
+                     pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
+                     autocomplete="new-password">
+              <small class="hint">Латиница + хотя бы одна цифра</small>
+            </div>
+            <div class="form-field">
+              <label for="reg-password2">Подтверждение пароля:</label>
+              <input type="password" id="reg-password2" name="password2"
+                     placeholder="Повторите пароль"
+                     required minlength="8" maxlength="64"
+                     autocomplete="new-password">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Фотография</legend>
+
+          <label for="reg-photo" class="file-label">
+            <span class="file-button">Выбрать файл</span>
+            <span class="file-name" id="file-name">Файл не выбран</span>
+          </label>
+          <input type="file" id="reg-photo" name="photo"
+                 accept="image/png, image/jpeg, image/webp"
+                 class="file-input">
+          <small class="hint">PNG, JPG или WebP, до 5 МБ</small>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" name="agreement" required>
+          Я согласен с правилами группы и обработкой персональных данных
+        </label>
+
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+    </section>
+
+    <article>
+      <h3 id="article">Статья</h3>
+      <p><a href="#article">Перейти к статье</a></p>
+      <p>Моя группа очень большая и дружная. Я считаю, что к концу обучения
+        мы станем верными друзьями и хорошими программистами.</p>
+    </article>
+
+    <p><a href="index.html">Назад</a></p>
+  </main>
+
+  <aside class="aside-right">
+    <h3>Интересный факт</h3>
+    <p>Из своей школы лишь я один попал в эту группу. Я считаю, что я смогу
+      здесь найти хороших товарищей.</p>
+    <h3>Разделы</h3>
+    <ul>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>©Все права защищены.</p>
+    <p class="clock" id="clock" aria-live="off">00:00:00</p>
+  </footer>
+
+  <script>
+    /* Тёмная тема + часы */
+    (function initTheme() {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') { document.body.classList.add('dark-theme'); toggle.checked = true; }
+      toggle.addEventListener('change', () => {
+        if (toggle.checked) { document.body.classList.add('dark-theme'); localStorage.setItem('theme', 'dark'); }
+        else { document.body.classList.remove('dark-theme'); localStorage.setItem('theme', 'light'); }
+      });
+    })();
+
+    (function initClock() {
+      const clock = document.getElementById('clock');
+      if (!clock) return;
+      const pad = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        const now = new Date();
+        clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* --- Имя выбранного файла --- */
+    const fileInput = document.getElementById('reg-photo');
+    const fileName = document.getElementById('file-name');
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        fileName.textContent = fileInput.files[0]?.name || 'Файл не выбран';
+      });
+    }
+
+    /* --- Проверка совпадения паролей --- */
+    const pass1 = document.getElementById('reg-password');
+    const pass2 = document.getElementById('reg-password2');
+    if (pass1 && pass2) {
+      const checkPasswords = () => {
+        if (pass2.value && pass1.value !== pass2.value) pass2.setCustomValidity('Пароли не совпадают');
+        else pass2.setCustomValidity('');
+      };
+      pass1.addEventListener('input', checkPasswords);
+      pass2.addEventListener('input', checkPasswords);
+    }
+
+    /* --- Базовый: toggle расписания --- */
+    const scheduleToggle = document.getElementById('schedule-toggle');
+    const scheduleBody = document.getElementById('schedule-body');
+    if (scheduleToggle && scheduleBody) {
+      scheduleToggle.addEventListener('click', () => {
+        const isHidden = scheduleBody.classList.toggle('hidden');
+        scheduleToggle.textContent = isHidden ? 'Показать расписание' : 'Скрыть расписание';
+      });
+    }
+
+    /* --- Фильтр расписания по дню --- */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const scheduleRows = document.querySelectorAll('#schedule-table tbody tr');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        scheduleRows.forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.day === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    /* --- Сортировка расписания --- */
+    const scheduleTable = document.getElementById('schedule-table');
+    if (scheduleTable) {
+      scheduleTable.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          const tbody = scheduleTable.querySelector('tbody');
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          const isAsc = !th.classList.contains('sort-asc');
+
+          rows.sort((a, b) => {
+            const av = a.querySelector(`[data-${key}]`)?.dataset[key] || '';
+            const bv = b.querySelector(`[data-${key}]`)?.dataset[key] || '';
+            return isAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+          });
+
+          rows.forEach(r => tbody.appendChild(r));
+
+          scheduleTable.querySelectorAll('th[data-sort]').forEach(h => {
+            h.classList.remove('sort-asc', 'sort-desc');
+          });
+          th.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+          th.querySelector('.sort-ind').textContent = isAsc ? '↑' : '↓';
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

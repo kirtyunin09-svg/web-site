@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СПС — Обеспечение информационной безопасности</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="images/rt.jpg" alt="Логотип сайта" width="64" height="64">
+      <div>
+        <h1>СПС</h1>
+        <h2>Обеспечение информационной безопасности сложных систем</h2>
+      </div>
+    </div>
+    <div class="header-nav">
+      <input type="checkbox" id="theme-toggle" class="theme-toggle">
+      <label for="theme-toggle" class="theme-switch" aria-label="Переключить тему">🌓</label>
+
+      <input type="checkbox" id="burger-toggle" class="burger-toggle">
+      <label for="burger-toggle" class="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">Обо мне</a></li>
+        <li><a href="friends.html">Друзья</a></li>
+        <li><a href="hobbies.html">Увлечения</a></li>
+        <li><a href="group.html">Группа</a></li>
+        <li><a href="sps.html">СПС</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="nav-left">
+    <ul class="nav-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ============================================================
+         ПОВЫШЕННЫЙ: переключение представлений C4-модели
+         ============================================================ -->
+    <section>
+      <h1>Архитектурные слои</h1>
+      <p>Сложная программная система строится по многослойной архитектуре:
+        каждый слой отвечает за свой круг задач и взаимодействует с соседними
+        через строго определённые интерфейсы.</p>
+
+      <div class="view-switch" role="group" aria-label="Представление архитектуры">
+        <button type="button" class="view-btn active" data-view="context">Контекст (C4-L1)</button>
+        <button type="button" class="view-btn" data-view="containers">Контейнеры (C4-L2)</button>
+        <button type="button" class="view-btn" data-view="components">Компоненты (C4-L3)</button>
+        <button type="button" class="view-btn" data-view="code">Код (C4-L4)</button>
+      </div>
+
+      <button type="button" id="layer-toggle" class="btn">Скрыть инфраструктурный слой</button>
+
+      <div class="layers-grid sps-scheme view-panel" data-view-panel="context">
+        <div class="layer" style="--layer-order: 1;">
+          <h3>Слой доступа</h3>
+          <ul><li>Шлюз безопасности</li><li>Балансировщик нагрузки</li></ul>
+        </div>
+        <div class="layer" style="--layer-order: 2;">
+          <h3>Слой аутентификации</h3>
+          <ul><li>Сервер аутентификации</li><li>Сервис MFA</li></ul>
+        </div>
+        <div class="layer" id="infra-layer" style="--layer-order: 3;">
+          <h3>Слой хранения секретов</h3>
+          <ul><li>HSM</li><li>Ротация ключей</li></ul>
+        </div>
+      </div>
+
+      <div class="view-panel hidden" data-view-panel="containers">
+        <div class="c4-grid">
+          <div class="c4-box"><h4>Web-приложение</h4><p>Пользовательский интерфейс администратора.</p></div>
+          <div class="c4-box"><h4>API Gateway</h4><p>Единая точка входа, маршрутизация запросов.</p></div>
+          <div class="c4-box"><h4>Сервис аутентификации</h4><p>Keycloak, выдача токенов.</p></div>
+          <div class="c4-box"><h4>Хранилище секретов</h4><p>Vault + HSM.</p></div>
+          <div class="c4-box"><h4>SIEM</h4><p>ELK Stack, сбор событий.</p></div>
+        </div>
+      </div>
+
+      <div class="view-panel hidden" data-view-panel="components">
+        <div class="c4-grid">
+          <div class="c4-box"><h4>AuthController</h4><p>Проверка учётных данных.</p></div>
+          <div class="c4-box"><h4>MFAProvider</h4><p>TOTP / WebAuthn.</p></div>
+          <div class="c4-box"><h4>KeyRotationJob</h4><p>Плановая ротация ключей.</p></div>
+          <div class="c4-box"><h4>AlertDispatcher</h4><p>Оповещения SIEM/SOAR.</p></div>
+        </div>
+      </div>
+
+      <div class="view-panel hidden" data-view-panel="code">
+        <pre class="code-sample"><code>class AuthController {
+  async login(req, res) {
+    const user = await this.users.find(req.body.login);
+    if (!user) return res.status(401).json({ error: 'Unauthorized' });
+    const ok = await this.mfa.verify(req.body.code);
+    if (!ok) return res.status(403).json({ error: 'MFA required' });
+    return res.json({ token: this.tokens.issue(user) });
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ПОВЫШЕННЫЙ: визуализация потоков данных (маршруты)
+         ============================================================ -->
+    <section>
+      <h2>Потоки данных</h2>
+      <p>Выберите маршрут, чтобы подсветить активный путь между сервисами.</p>
+
+      <div class="flow-controls" role="group" aria-label="Маршруты">
+        <button type="button" class="flow-btn active" data-route="login">Логин пользователя</button>
+        <button type="button" class="flow-btn" data-route="rotate">Ротация ключей</button>
+        <button type="button" class="flow-btn" data-route="alert">Оповещение об инциденте</button>
+      </div>
+
+      <div class="flow-map" id="flow-map">
+        <div class="flow-node" data-node="user">Пользователь</div>
+        <div class="flow-node" data-node="gateway">API Gateway</div>
+        <div class="flow-node" data-node="auth">Auth Service</div>
+        <div class="flow-node" data-node="vault">Vault / HSM</div>
+        <div class="flow-node" data-node="siem">SIEM</div>
+        <div class="flow-node" data-node="soar">SOAR</div>
+      </div>
+
+      <div class="flow-log" id="flow-log" aria-live="polite">Активный маршрут: логин пользователя.</div>
+    </section>
+
+    <!-- ============================================================
+         ПОВЫШЕННЫЙ: фильтрация + поиск по реестру компонентов
+         ============================================================ -->
+    <section>
+      <h2>Реестр компонентов с группировкой по слоям</h2>
+
+      <div class="registry-toolbar">
+        <div class="registry-filter">
+          <label for="registry-filter">Слой:</label>
+          <select id="registry-filter">
+            <option value="all">Все слои</option>
+            <option value="Доступ">Доступ</option>
+            <option value="Аутентификация">Аутентификация</option>
+            <option value="Секреты">Секреты</option>
+            <option value="Мониторинг">Мониторинг</option>
+          </select>
+        </div>
+
+        <div class="registry-search">
+          <label for="registry-search">Поиск:</label>
+          <input type="search" id="registry-search" placeholder="Компонент, технология…">
+        </div>
+
+        <div class="registry-view">
+          <label for="registry-view">Вид:</label>
+          <select id="registry-view">
+            <option value="table">Таблица</option>
+            <option value="list">Список</option>
+          </select>
+        </div>
+
+        <span class="filter-count" id="registry-count"></span>
+      </div>
+
+      <div class="table-wrap view-table" id="registry-table-wrap">
+        <table class="group-table sps-table grouped-table" id="registry-table">
+          <caption>Реестр компонентов СПС по архитектурным слоям</caption>
+          <thead>
+            <tr>
+              <th scope="col">Слой</th>
+              <th scope="col">Компонент</th>
+              <th scope="col">Назначение</th>
+              <th scope="col">Технология</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row" data-layer="Доступ">
+              <td rowspan="2" data-label="Слой">Доступ</td>
+              <td data-label="Компонент">Шлюз безопасности</td>
+              <td data-label="Назначение">Фильтрация трафика, IDS</td>
+              <td data-label="Технология">Nginx + Suricata</td>
+            </tr>
+            <tr data-layer="Доступ">
+              <td data-label="Компонент">Балансировщик</td>
+              <td data-label="Назначение">Распределение нагрузки</td>
+              <td data-label="Технология">HAProxy</td>
+            </tr>
+            <tr class="group-row" data-layer="Аутентификация">
+              <td rowspan="2" data-label="Слой">Аутентификация</td>
+              <td data-label="Компонент">Сервер аутентификации</td>
+              <td data-label="Назначение">Проверка учётных данных, токены</td>
+              <td data-label="Технология">Keycloak</td>
+            </tr>
+            <tr data-layer="Аутентификация">
+              <td data-label="Компонент">Сервис MFA</td>
+              <td data-label="Назначение">Двухфакторная аутентификация</td>
+              <td data-label="Технология">TOTP / WebAuthn</td>
+            </tr>
+            <tr class="group-row" data-layer="Секреты">
+              <td rowspan="2" data-label="Слой">Секреты</td>
+              <td data-label="Компонент">Хранилище ключей</td>
+              <td data-label="Назначение">HSM, ротация ключей</td>
+              <td data-label="Технология">Vault + HSM</td>
+            </tr>
+            <tr data-layer="Секреты">
+              <td data-label="Компонент">Сервис ротации</td>
+              <td data-label="Назначение">Автоматическая ротация</td>
+              <td data-label="Технология">Vault</td>
+            </tr>
+            <tr class="group-row" data-layer="Мониторинг">
+              <td rowspan="2" data-label="Слой">Мониторинг</td>
+              <td data-label="Компонент">Модуль мониторинга</td>
+              <td data-label="Назначение">Сбор событий, SIEM</td>
+              <td data-label="Технология">ELK Stack</td>
+            </tr>
+            <tr data-layer="Мониторинг">
+              <td data-label="Компонент">Модуль реагирования</td>
+              <td data-label="Назначение">SOAR, автоблокировка</td>
+              <td data-label="Технология">TheHive + Cortex</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Всего компонентов:</td>
+              <td colspan="2">8</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="registry-list hidden" id="registry-list"></div>
+    </section>
+
+    <!-- ============================================================
+         ПОВЫШЕННЫЙ: интерактивная форма конфигурирования
+         с клиентской валидацией числовых параметров + localStorage
+         ============================================================ -->
+    <section>
+      <h2>Параметры сбора телеметрии</h2>
+      <p>Настройки сохраняются в браузере (<code>localStorage</code>) и восстанавливаются при следующем открытии.</p>
+
+      <form action="#" method="post" class="config-form" id="config-form" novalidate>
+        <fieldset>
+          <legend>Устройство</legend>
+
+          <label for="device_name">Название устройства:</label>
+          <input type="text" id="device_name" name="device_name"
+                 placeholder="Например, Sensor-01"
+                 required minlength="3" maxlength="50">
+          <span class="field-error" id="device_name-error"></span>
+
+          <label for="sensor_type">Тип датчика:</label>
+          <select id="sensor_type" name="sensor_type" required>
+            <option value="temperature">Температура</option>
+            <option value="pressure">Давление</option>
+            <option value="voltage">Напряжение</option>
+            <option value="vibration">Вибрация</option>
+          </select>
+
+          <label for="location">Расположение:</label>
+          <input type="text" id="location" name="location"
+                 placeholder="Цех №1, зона B" maxlength="80">
+        </fieldset>
+
+        <fieldset>
+          <legend>Сбор данных</legend>
+
+          <label for="poll_interval">Период опроса (мс):</label>
+          <input type="number" id="poll_interval" name="poll_interval"
+                 min="100" max="60000" value="1000" required>
+          <span class="field-error" id="poll_interval-error"></span>
+
+          <label for="threshold">Порог срабатывания:</label>
+          <input type="number" id="threshold" name="threshold"
+                 step="0.1" value="80.0" required>
+          <span class="field-error" id="threshold-error"></span>
+
+          <label for="coord_x">Координата X (0–1000):</label>
+          <input type="number" id="coord_x" name="coord_x" min="0" max="1000" value="500" required>
+          <span class="field-error" id="coord_x-error"></span>
+
+          <label for="coord_y">Координата Y (0–1000):</label>
+          <input type="number" id="coord_y" name="coord_y" min="0" max="1000" value="500" required>
+          <span class="field-error" id="coord_y-error"></span>
+
+          <fieldset>
+            <legend>Режим работы</legend>
+            <label><input type="radio" name="mode" value="normal" checked> Нормальный</label>
+            <label><input type="radio" name="mode" value="debug"> Отладочный</label>
+            <label><input type="radio" name="mode" value="test"> Тестовый</label>
+          </fieldset>
+
+          <label><input type="checkbox" name="logging" id="logging"> Включить логирование</label>
+
+          <label for="comment">Комментарий:</label>
+          <textarea id="comment" name="comment" rows="3" maxlength="500"></textarea>
+        </fieldset>
+
+        <div class="config-actions">
+          <button type="submit">Применить настройки</button>
+          <button type="button" class="btn" id="config-reset">Сбросить</button>
+        </div>
+        <p class="config-status" id="config-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         ПОВЫШЕННЫЙ: фильтрация матрицы интерфейсов
+         ============================================================ -->
+    <section>
+      <h2>Матрица интерфейсов</h2>
+      <p>Соответствие компонентов и интерфейсов взаимодействия.</p>
+
+      <div class="registry-toolbar">
+        <div class="registry-search">
+          <label for="matrix-search">Поиск компонента:</label>
+          <input type="search" id="matrix-search" placeholder="Например, Шлюз…">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="group-table sps-table matrix-table" id="matrix-table">
+          <caption>Матрица «Компонент × Интерфейс»</caption>
+          <thead>
+            <tr>
+              <th scope="col">Компонент</th>
+              <th scope="col">REST API</th>
+              <th scope="col">CLI</th>
+              <th scope="col">Web-панель</th>
+              <th scope="col">Агент</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Шлюз безопасности</th><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Сервер аутентификации</th><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+            <tr><th scope="row">Хранилище ключей</th><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Модуль мониторинга</th><td>✓</td><td>—</td><td>✓</td><td>✓</td></tr>
+            <tr><th scope="row">Модуль реагирования</th><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Иерархия компонентов</h2>
+      <div class="table-wrap">
+        <table class="group-table sps-table grouped-table">
+          <caption>Слой → Компонент → Подкомпонент</caption>
+          <thead>
+            <tr>
+              <th scope="col">Слой</th>
+              <th scope="col">Компонент</th>
+              <th scope="col">Подкомпонент</th>
+              <th scope="col">Ответственный</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row">
+              <td rowspan="4" data-label="Слой">Доступ</td>
+              <td rowspan="2" data-label="Компонент">Шлюз безопасности</td>
+              <td data-label="Подкомпонент">Фильтр трафика</td>
+              <td data-label="Ответственный">Иванов И.И.</td>
+            </tr>
+            <tr><td data-label="Подкомпонент">IDS-модуль</td><td data-label="Ответственный">Петров П.П.</td></tr>
+            <tr>
+              <td rowspan="2" data-label="Компонент">Балансировщик</td>
+              <td data-label="Подкомпонент">L7-маршрутизация</td>
+              <td data-label="Ответственный">Сидоров С.С.</td>
+            </tr>
+            <tr><td data-label="Подкомпонент">Health-check</td><td data-label="Ответственный">Сидоров С.С.</td></tr>
+            <tr class="group-row">
+              <td rowspan="2" data-label="Слой">Аутентификация</td>
+              <td data-label="Компонент">Сервер аутентификации</td>
+              <td data-label="Подкомпонент">OAuth 2.0</td>
+              <td data-label="Ответственный">Кузнецов К.К.</td>
+            </tr>
+            <tr>
+              <td data-label="Компонент">Сервис MFA</td>
+              <td data-label="Подкомпонент">TOTP</td>
+              <td data-label="Ответственный">Кузнецов К.К.</td>
+            </tr>
+            <tr class="group-row">
+              <td rowspan="2" data-label="Слой">Секреты</td>
+              <td rowspan="2" data-label="Компонент">Хранилище ключей</td>
+              <td data-label="Подкомпонент">HSM</td>
+              <td data-label="Ответственный">Морозов М.М.</td>
+            </tr>
+            <tr><td data-label="Подкомпонент">Ротация ключей</td><td data-label="Ответственный">Морозов М.М.</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Итого подкомпонентов:</td><td colspan="2">8</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ключевые компоненты</h2>
+      <div class="components-grid">
+        <div class="card"><h3>Шлюз безопасности</h3><p>Фильтрация трафика, обнаружение вторжений.</p></div>
+        <div class="card"><h3>Сервер аутентификации</h3><p>Проверка учётных данных, выдача токенов.</p></div>
+        <div class="card"><h3>Хранилище ключей</h3><p>Централизованное защищённое хранение.</p></div>
+        <div class="card"><h3>Модуль мониторинга</h3><p>Сбор событий безопасности, оповещения.</p></div>
+        <div class="card"><h3>Модуль реагирования</h3><p>Автоматическое блокирование (SOAR).</p></div>
+        <div class="card"><h3>Хранилище журналов</h3><p>Централизованный сбор событий (SIEM).</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Интерфейсы системы</h2>
+      <div class="interfaces-grid">
+        <div class="card"><h3>Веб-панель администратора</h3><p>Управление политиками безопасности.</p></div>
+        <div class="card"><h3>REST API</h3><p>Интеграция с SIEM, SOAR, HSM.</p></div>
+        <div class="card"><h3>CLI-утилита</h3><p>Скриптовая настройка и автоматизация.</p></div>
+        <div class="card"><h3>Агенты на хостах</h3><p>Сбор телеметрии и локальные политики.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Технологический стек</h2>
+      <div class="stack-row">
+        <span class="tech-stack">HTML5</span>
+        <span class="tech-stack">CSS3 (Grid, Flexbox)</span>
+        <span class="tech-stack">JavaScript</span>
+        <span class="tech-stack">TLS/SSL</span>
+        <span class="tech-stack">OAuth 2.0</span>
+        <span class="tech-stack">HSM</span>
+        <span class="tech-stack">SIEM</span>
+        <span class="tech-stack">SOAR</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Данные телеметрии</h2>
+      <div class="table-wrap">
+        <table class="group-table sps-table telemetry-table">
+          <caption>Последние показания датчиков</caption>
+          <thead>
+            <tr>
+              <th scope="col">Время</th>
+              <th scope="col">Датчик</th>
+              <th scope="col">Значение</th>
+              <th scope="col">Ед. изм.</th>
+              <th scope="col">Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10:00:01</td><td>Температура</td><td>45.2</td><td>°C</td><td class="status-normal">Норма</td></tr>
+            <tr class="row-alarm"><td>10:00:04</td><td>Температура</td><td>87.5</td><td>°C</td><td class="status-alarm">Тревога</td></tr>
+            <tr><td>10:00:07</td><td>Давление</td><td>101.3</td><td>кПа</td><td class="status-normal">Норма</td></tr>
+            <tr class="row-alarm"><td>10:00:10</td><td>Вибрация</td><td>12.8</td><td>мм/с</td><td class="status-alarm">Тревога</td></tr>
+            <tr><td>10:00:13</td><td>Напряжение</td><td>220.1</td><td>В</td><td class="status-normal">Норма</td></tr>
+            <tr><td>10:00:16</td><td>Давление</td><td>115.7</td><td>кПа</td><td class="status-warning">Предупреждение</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p><span class="spinner"></span> Загрузка данных телеметрии…</p>
+
+    <article>
+      <h2>Направления развития</h2>
+      <ul>
+        <li>Переход к zero-trust архитектуре.</li>
+        <li>Автоматизация реагирования на инциденты (SOAR).</li>
+        <li>Применение машинного обучения для обнаружения аномалий.</li>
+        <li>Постквантовая криптография для долгосрочного хранения данных.</li>
+      </ul>
+    </article>
+
+    <p><a href="index.html">Назад</a></p>
+  </main>
+
+  <aside class="aside-right">
+    <h3>О странице</h3>
+    <p>Страница демонстрирует комплексное использование CSS Grid и Flexbox
+      для визуализации сложной программной системы.</p>
+    <h3>Слои</h3>
+    <ul><li>Доступ</li><li>Аутентификация</li><li>Хранение секретов</li></ul>
+  </aside>
+  <aside class="inline marquee">
+    <p>⚠ Система мониторинга активна — все датчики в норме, критические события отсутствуют.</p>
+  </aside>
+
+  <footer>
+    <p>©Все права защищены.</p>
+    <p class="clock" id="clock" aria-live="off">00:00:00</p>
+  </footer>
+
+  <script>
+    /* ============================================================
+       0. ОБЩИЕ: тёмная тема + часы (сохраняются на всех страницах)
+       ============================================================ */
+    (function initTheme() {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') { document.body.classList.add('dark-theme'); toggle.checked = true; }
+      toggle.addEventListener('change', () => {
+        if (toggle.checked) { document.body.classList.add('dark-theme'); localStorage.setItem('theme', 'dark'); }
+        else { document.body.classList.remove('dark-theme'); localStorage.setItem('theme', 'light'); }
+      });
+    })();
+
+    (function initClock() {
+      const clock = document.getElementById('clock');
+      if (!clock) return;
+      const pad = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        const now = new Date();
+        clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* ============================================================
+       1. ПОВЫШЕННЫЙ: переключение представлений C4-модели
+       ============================================================ */
+    (function initC4Views() {
+      const buttons = document.querySelectorAll('.view-btn');
+      const panels  = document.querySelectorAll('[data-view-panel]');
+      if (!buttons.length || !panels.length) return;
+
+      function activate(view) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.view === view));
+        panels.forEach(p => p.classList.toggle('hidden', p.dataset.viewPanel !== view));
+        // сохраняем предпочтение
+        localStorage.setItem('c4-view', view);
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => activate(btn.dataset.view));
+      });
+
+      const saved = localStorage.getItem('c4-view');
+      if (saved) activate(saved);
+    })();
+
+    /* ============================================================
+       2. БАЗОВЫЙ: toggle инфраструктурного слоя (оставлен)
+       ============================================================ */
+    const layerToggle = document.getElementById('layer-toggle');
+    const infraLayer = document.getElementById('infra-layer');
+    if (layerToggle && infraLayer) {
+      layerToggle.addEventListener('click', () => {
+        const isHidden = infraLayer.classList.toggle('hidden');
+        layerToggle.textContent = isHidden
+          ? 'Показать инфраструктурный слой'
+          : 'Скрыть инфраструктурный слой';
+      });
+    }
+
+    /* ============================================================
+       3. ПОВЫШЕННЫЙ: визуализация потоков данных
+       ============================================================ */
+    (function initFlowMap() {
+      const buttons = document.querySelectorAll('.flow-btn');
+      const nodes   = document.querySelectorAll('.flow-node');
+      const log     = document.getElementById('flow-log');
+      if (!buttons.length || !nodes.length) return;
+
+      // Маршруты: последовательность узлов + текст описания
+      const routes = {
+        login:  { nodes: ['user', 'gateway', 'auth', 'vault'], text: 'Пользователь → API Gateway → Auth Service → Vault / HSM' },
+        rotate: { nodes: ['vault', 'auth', 'gateway'], text: 'Vault / HSM → Auth Service → API Gateway (плановая ротация ключей)' },
+        alert:  { nodes: ['gateway', 'siem', 'soar'], text: 'API Gateway → SIEM → SOAR (обнаружение инцидента и автоблокировка)' }
+      };
+
+      function activate(routeKey) {
+        const route = routes[routeKey];
+        if (!route) return;
+
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.route === routeKey));
+        nodes.forEach(n => n.classList.remove('active', 'pulse'));
+
+        // Подсветка последовательности с задержкой для имитации «потока»
+        route.nodes.forEach((key, i) => {
+          const node = document.querySelector(`.flow-node[data-node="${key}"]`);
+          if (!node) return;
+          node.classList.add('active');
+          setTimeout(() => node.classList.add('pulse'), i * 280);
+        });
+
+        if (log) log.textContent = 'Активный маршрут: ' + route.text;
+        localStorage.setItem('flow-route', routeKey);
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => activate(btn.dataset.route));
+      });
+
+      const saved = localStorage.getItem('flow-route');
+      activate(saved && routes[saved] ? saved : 'login');
+    })();
+
+    /* ============================================================
+       4. ПОВЫШЕННЫЙ: реестр — фильтр по слою + поиск + вид
+       ============================================================ */
+    (function initRegistry() {
+      const select   = document.getElementById('registry-filter');
+      const search   = document.getElementById('registry-search');
+      const viewSel  = document.getElementById('registry-view');
+      const counter  = document.getElementById('registry-count');
+      const table    = document.getElementById('registry-table');
+      const tableWrap= document.getElementById('registry-table-wrap');
+      const listWrap = document.getElementById('registry-list');
+      if (!select || !table || !search) return;
+
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+      // Источник данных для «списка» — извлекаем из таблицы один раз
+      const records = rows.map(row => {
+        const cells = row.querySelectorAll('td');
+        return {
+          layer: row.dataset.layer || '',
+          component: cells[0]?.textContent.trim() || cells[1]?.textContent.trim() || '',
+          purpose: cells[2]?.textContent.trim() || '',
+          tech: cells[3]?.textContent.trim() || ''
+        };
+      }).filter(r => r.component);
+
+      function applyFilter() {
+        const layer = select.value;
+        const q = (search.value || '').trim().toLowerCase();
+
+        let visible = 0;
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const matchLayer = layer === 'all' || row.dataset.layer === layer;
+          const matchQuery = !q || text.includes(q);
+          const show = matchLayer && matchQuery;
+          row.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        // Список
+        const listData = records.filter(r => {
+          const matchLayer = layer === 'all' || r.layer === layer;
+          const hay = (r.layer + ' ' + r.component + ' ' + r.purpose + ' ' + r.tech).toLowerCase();
+          return matchLayer && (!q || hay.includes(q));
+        });
+        renderList(listData);
+
+        if (counter) counter.textContent = `Показано: ${visible} из ${rows.length}`;
+      }
+
+      function renderList(data) {
+        if (!listWrap) return;
+        if (!data.length) {
+          listWrap.innerHTML = '<p class="empty-note">Ничего не найдено.</p>';
+          return;
+        }
+        listWrap.innerHTML = data.map(r => `
+          <div class="registry-item">
+            <h4>${escapeHtml(r.component)}</h4>
+            <p><strong>Слой:</strong> ${escapeHtml(r.layer)}</p>
+            <p><strong>Назначение:</strong> ${escapeHtml(r.purpose)}</p>
+            <p><strong>Технология:</strong> ${escapeHtml(r.tech)}</p>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function applyView(mode) {
+        if (!tableWrap || !listWrap) return;
+        if (mode === 'list') {
+          tableWrap.classList.add('hidden');
+          listWrap.classList.remove('hidden');
+        } else {
+          tableWrap.classList.remove('hidden');
+          listWrap.classList.add('hidden');
+        }
+        localStorage.setItem('registry-view', mode);
+      }
+
+      select.addEventListener('change', applyFilter);
+      search.addEventListener('input', applyFilter);
+      viewSel.addEventListener('change', () => applyView(viewSel.value));
+
+      const savedView = localStorage.getItem('registry-view') || 'table';
+      viewSel.value = savedView;
+      applyView(savedView);
+      applyFilter();
+    })();
+
+    /* ============================================================
+       5. ПОВЫШЕННЫЙ: форма конфигурирования с валидацией + localStorage
+       ============================================================ */
+    (function initConfigForm() {
+      const form = document.getElementById('config-form');
+      if (!form) return;
+
+      const fields = {
+        device_name:   { validate: v => v.length >= 3, msg: 'Минимум 3 символа' },
+        poll_interval: { validate: v => Number.isFinite(+v) && +v >= 100 && +v <= 60000, msg: '100…60000 мс' },
+        threshold:     { validate: v => Number.isFinite(+v) && +v >= 0, msg: 'Число ≥ 0' },
+        coord_x:       { validate: v => Number.isFinite(+v) && +v >= 0 && +v <= 1000, msg: '0…1000' },
+        coord_y:       { validate: v => Number.isFinite(+v) && +v >= 0 && +v <= 1000, msg: '0…1000' }
+      };
+
+      function showError(id, msg) {
+        const el = document.getElementById(id + '-error');
+        if (el) { el.textContent = msg || ''; el.classList.toggle('visible', Boolean(msg)); }
+        const input = document.getElementById(id);
+        if (input) input.classList.toggle('invalid', Boolean(msg));
+      }
+
+      function validateField(id) {
+        const input = document.getElementById(id);
+        const def = fields[id];
+        if (!input || !def) return true;
+        const v = input.value.trim();
+        if (!v) { showError(id, 'Обязательное поле'); return false; }
+        if (!def.validate(v)) { showError(id, def.msg); return false; }
+        showError(id, '');
+        return true;
+      }
+
+      Object.keys(fields).forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.addEventListener('blur', () => validateField(id));
+        input.addEventListener('input', () => {
+          if (input.classList.contains('invalid')) validateField(id);
+        });
+      });
+
+      function collect() {
+        const modeEl = form.querySelector('input[name="mode"]:checked');
+        return {
+          device_name: form.device_name.value.trim(),
+          sensor_type: form.sensor_type.value,
+          location: form.location.value.trim(),
+          poll_interval: form.poll_interval.value,
+          threshold: form.threshold.value,
+          coord_x: form.coord_x.value,
+          coord_y: form.coord_y.value,
+          mode: modeEl ? modeEl.value : 'normal',
+          logging: document.getElementById('logging').checked,
+          comment: form.comment.value.trim()
+        };
+      }
+
+      function restore() {
+        const raw = localStorage.getItem('config-form');
+        if (!raw) return;
+        try {
+          const data = JSON.parse(raw);
+          Object.entries(data).forEach(([k, v]) => {
+            const el = form.elements[k];
+            if (!el) return;
+            if (el.type === 'checkbox') el.checked = Boolean(v);
+            else el.value = v;
+          });
+          if (data.mode) {
+            const r = form.querySelector(`input[name="mode"][value="${data.mode}"]`);
+            if (r) r.checked = true;
+          }
+          const status = document.getElementById('config-status');
+          if (status) status.textContent = 'Настройки восстановлены из localStorage.';
+        } catch (e) { /* ignore */ }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = Object.keys(fields).every(validateField);
+        const status = document.getElementById('config-status');
+        if (!ok) {
+          if (status) { status.textContent = 'Исправьте ошибки в форме.'; status.className = 'config-status error'; }
+          return;
+        }
+        localStorage.setItem('config-form', JSON.stringify(collect()));
+        if (status) { status.textContent = 'Настройки сохранены в localStorage.'; status.className = 'config-status ok'; }
+      });
+
+      document.getElementById('config-reset').addEventListener('click', () => {
+        form.reset();
+        localStorage.removeItem('config-form');
+        Object.keys(fields).forEach(id => showError(id, ''));
+        const status = document.getElementById('config-status');
+        if (status) { status.textContent = 'Настройки сброшены.'; status.className = 'config-status'; }
+      });
+
+      restore();
+    })();
+
+    /* ============================================================
+       6. ПОВЫШЕННЫЙ: поиск по матрице интерфейсов
+       ============================================================ */
+    (function initMatrixSearch() {
+      const search = document.getElementById('matrix-search');
+      const table  = document.getElementById('matrix-table');
+      if (!search || !table) return;
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      search.addEventListener('input', () => {
+        const q = search.value.trim().toLowerCase();
+        rows.forEach(row => {
+          const show = !q || row.textContent.toLowerCase().includes(q);
+          row.style.display = show ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Увлечения</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="images/hobby1.jpg" alt="Картинка хобби" width="64" height="64">
+      <div>
+        <h1><em>Мои увлечения</em></h1>
+        <h2>Чем я занимаюсь в свободное время</h2>
+      </div>
+    </div>
+    <div class="header-nav">
+      <input type="checkbox" id="theme-toggle" class="theme-toggle">
+      <label for="theme-toggle" class="theme-switch" aria-label="Переключить тему">🌓</label>
+
+      <input type="checkbox" id="burger-toggle" class="burger-toggle">
+      <label for="burger-toggle" class="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">Обо мне</a></li>
+        <li><a href="friends.html">Друзья</a></li>
+        <li><a href="hobbies.html">Увлечения</a></li>
+        <li><a href="group.html">Группа</a></li>
+        <li><a href="sps.html">СПС</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="nav-left">
+    <ul class="nav-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">Обо мне</a></li>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="hobbies.html">Увлечения</a></li>
+      <li><a href="group.html">Группа</a></li>
+      <li><a href="sps.html">СПС</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <p>У меня часто не хватает времени на хобби, но если время я всё-таки
+        нахожу, вот мои увлечения:</p>
+      <h2 id="list">Список хобби</h2>
+      <p><a href="#list">Перейти к списку хобби</a></p>
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="images/hobby1.jpg" alt="Сборка моделей">
+          <h3>Сборка моделей из металла</h3>
+          <ol>
+            <li>Сокол Тысячелетия</li>
+            <li>Спидер Хана Соло</li>
+            <li>Спортивный автомобиль</li>
+            <li>Храм Неба</li>
+          </ol>
+        </div>
+        <div class="card">
+          <img src="images/hobby2.jpg" alt="Головоломки">
+          <h3>Разгадывание головоломок</h3>
+          <ol>
+            <li>Кубик Рубика</li>
+            <li>Wood Cube</li>
+          </ol>
+        </div>
+        <div class="card">
+          <img src="images/hobby3.jpg" alt="Чтение книг">
+          <h3>Чтение книг</h3>
+          <ol>
+            <li>"Автомобиль в России"</li>
+            <li>Итальянский разговорник</li>
+            <li>Турецкий разговорник</li>
+            <li>Армянский разговорник</li>
+            <li>Китайский разговорник</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><em>Галерея увлечений</em></h2>
+      <div class="gallery">
+        <img id="gallery-main" class="gallery-main"
+             src="images/hobby1.jpg" alt="Основное изображение">
+        <div class="gallery-thumbs">
+          <button type="button" class="thumb active" data-src="images/hobby1.jpg"
+                  aria-label="Показать сборку моделей">
+            <img src="images/hobby1.jpg" alt="Сборка моделей">
+          </button>
+          <button type="button" class="thumb" data-src="images/hobby2.jpg"
+                  aria-label="Показать головоломки">
+            <img src="images/hobby2.jpg" alt="Головоломки">
+          </button>
+          <button type="button" class="thumb" data-src="images/hobby3.jpg"
+                  aria-label="Показать чтение книг">
+            <img src="images/hobby3.jpg" alt="Чтение книг">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><em>Таблица хобби</em></h2>
+      <div class="table-wrap">
+        <table class="group-table sps-table">
+          <caption>Мои увлечения и оценка</caption>
+          <thead>
+            <tr>
+              <th scope="col">Название</th>
+              <th scope="col">Описание</th>
+              <th scope="col">Оценка</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Название">Сборка моделей</td>
+              <td data-label="Описание">Сборка моделей из металла (Сокол Тысячелетия, Спидер Хана Соло)</td>
+              <td data-label="Оценка">10/10</td>
+            </tr>
+            <tr>
+              <td data-label="Название">Головоломки</td>
+              <td data-label="Описание">Кубик Рубика, Wood Cube</td>
+              <td data-label="Оценка">9/10</td>
+            </tr>
+            <tr>
+              <td data-label="Название">Чтение книг</td>
+              <td data-label="Описание">Разговорники, литература об автомобилях</td>
+              <td data-label="Оценка">8/10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <article>
+      <h3 id="article">Статья</h3>
+      <p><a href="#article">Перейти к статье</a></p>
+      <p>Я считаю свои увлечения довольно интересными и разнообразными.
+        Они позволяют тренировать память и мелкую моторику рук.</p>
+    </article>
+
+    <p><a href="index.html">Назад</a></p>
+  </main>
+
+  <aside class="aside-right">
+    <h3>Интересный факт</h3>
+    <p>Кубик Рубика был изобретён Эрнё Рубиком в 1974 году в Венгрии.</p>
+    <h3>Разделы</h3>
+    <ul>
+      <li><a href="friends.html">Друзья</a></li>
+      <li><a href="group.html">Группа</a></li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>©Все права защищены.</p>
+    <p class="clock" id="clock" aria-live="off">00:00:00</p>
+  </footer>
+
+  <script>
+    /* Тёмная тема + часы */
+    (function initTheme() {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') { document.body.classList.add('dark-theme'); toggle.checked = true; }
+      toggle.addEventListener('change', () => {
+        if (toggle.checked) { document.body.classList.add('dark-theme'); localStorage.setItem('theme', 'dark'); }
+        else { document.body.classList.remove('dark-theme'); localStorage.setItem('theme', 'light'); }
+      });
+    })();
+
+    (function initClock() {
+      const clock = document.getElementById('clock');
+      if (!clock) return;
+      const pad = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        const now = new Date();
+        clock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* Базовый: галерея */
+    const galleryMain = document.getElementById('gallery-main');
+    const thumbs = document.querySelectorAll('.thumb');
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        galleryMain.src = thumb.dataset.src;
+        galleryMain.alt = thumb.querySelector('img').alt;
+        thumbs.forEach((t) => t.classList.remove('active'));
+        thumb.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
